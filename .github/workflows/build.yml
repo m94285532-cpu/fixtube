@@ -13,6 +13,7 @@ jobs:
 
       - name: Organize project structure
         run: |
+          rm -rf app/src/main/AndroidManifest.xml app/build.gradle
           mkdir -p app/src/main/java/com/fixruft/fixtube
           mkdir -p app/src/main/res/layout
           mkdir -p app/src/main/res/values
@@ -25,35 +26,7 @@ jobs:
           [ -f style.css ] && mv style.css app/src/main/assets/
           [ -f app.js ] && mv app.js app/src/main/assets/
           [ -f proguard-rules.pro ] && mv proguard-rules.pro app/
-          cat << 'EOF' > app/build.gradle
-          plugins {
-              id 'com.android.application'
-              id 'org.jetbrains.kotlin.android'
-          }
-          android {
-              namespace 'com.fixruft.fixtube'
-              compileSdk 34
-              defaultConfig {
-                  applicationId "com.fixruft.fixtube"
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 3
-                  versionName "3.0"
-              }
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-              kotlinOptions {
-                  jvmTarget = '17'
-              }
-          }
-          dependencies {
-              implementation 'androidx.core:core-ktx:1.12.0'
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-              implementation 'androidx.webkit:webkit:1.10.0'
-          }
-          EOF
+          printf "plugins {\n    id 'com.android.application'\n    id 'org.jetbrains.kotlin.android'\n}\nandroid {\n    namespace 'com.fixruft.fixtube'\n    compileSdk 34\n    defaultConfig {\n        applicationId 'com.fixruft.fixtube'\n        minSdk 24\n        targetSdk 34\n        versionCode 3\n        versionName '3.0'\n    }\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = '17'\n    }\n}\ndependencies {\n    implementation 'androidx.core:core-ktx:1.12.0'\n    implementation 'androidx.appcompat:appcompat:1.6.1'\n    implementation 'androidx.webkit:webkit:1.10.0'\n}\n" > app/build.gradle
 
       - uses: actions/setup-java@v4
         with:
@@ -70,4 +43,3 @@ jobs:
         with:
           name: FixTube-Android-v3-Debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
