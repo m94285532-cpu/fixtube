@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FixTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#141821</item>
+        <item name="android:navigationBarColor">#0b0d12</item>
+    </style>
+</resources>

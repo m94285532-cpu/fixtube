@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FIXTUBE BY FIXRUFT STUDIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-area">
+            <div class="logo-icon">▶</div>
+            <div class="logo-text">
+                <span class="brand-main">FIXTUBE</span>
+                <span class="brand-sub">BY FIXRUFT STUDIO</span>
+            </div>
+        </div>
+        <button id="serverModalBtn" class="btn-secondary">Сервер</button>
+    </header>
+
+    <div class="search-bar-mobile">
+        <input type="text" id="searchInput" placeholder="Поиск в каталоге или ссылка на ролик...">
+        <button id="searchBtn">Открыть</button>
+    </div>
+
+    <nav class="tabs-bar">
+        <button class="nav-btn active" data-tab="catalog">🎬 Каталог</button>
+        <button class="nav-btn" data-tab="favorites">⭐ Избранное</button>
+        <button class="nav-btn" data-tab="history">🕒 История</button>
+        <button class="nav-btn" data-tab="add">➕ Добавить видео</button>
+    </nav>
+
+    <main class="content">
+        <section id="playerSection" class="player-section hidden">
+            <div class="video-wrapper">
+                <iframe
+                    id="ytPlayer"
+                    src="about:blank"
+                    frameborder="0"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="player-info">
+                <h2 id="playerTitle">Название видео</h2>
+                <div class="player-meta">
+                    <span id="playerChannel">Канал</span>
+                    <div class="player-btns">
+                        <button id="switchDomainBtn" class="btn-secondary">Сменить плеер</button>
+                        <button id="favToggleBtn" class="btn-primary">☆ В избранное</button>
+                        <button id="closePlayerBtn" class="btn-secondary">Закрыть</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-header">
+            <h1 id="sectionTitle">Каталог видео</h1>
+            <span id="statusBadge" class="badge">Встроенный каталог</span>
+        </div>
+
+        <div id="addVideoPanel" class="custom-panel hidden">
+            <p>Вставьте ссылку на ролик или его ID для запуска внутри плеера:</p>
+            <div class="form-stack">
+                <input type="text" id="newVideoUrl" placeholder="https://youtu.be/... или ID">
+                <input type="text" id="newVideoTitle" placeholder="Название ролика (необязательно)">
+                <input type="text" id="newVideoChannel" placeholder="Автор / Канал (необязательно)">
+                <div class="btn-row">
+                    <button id="playNowBtn" class="btn-primary">▶ Смотреть сейчас</button>
+                    <button id="saveToCatalogBtn" class="btn-secondary">💾 Сохранить в каталог</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="videoGrid" class="video-grid"></div>
+    </main>
+
+    <div id="serverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Собственный сервер каталога</h2>
+            <p>Укажите URL вашего личного сервера (например, на Python/FastAPI), который отдает JSON-ленту видео, или оставьте пустым для работы встроенного каталога.</p>
+            <input type="url" id="serverUrlInput" placeholder="https://your-server.example.com">
+            <div class="modal-actions">
+                <button id="saveServerBtn" class="btn-primary">Сохранить</button>
+                <button id="clearServerBtn" class="btn-danger">Сбросить</button>
+                <button id="closeModalBtn" class="btn-secondary">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
